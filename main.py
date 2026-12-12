@@ -1,6 +1,6 @@
-from parser import parseDataFromPGN
+from parser import parseDataFromPGN, chessCoordsToListCoords
 def main():
-    parseDataFromPGN()
+    chessCoordsToListCoords()
     #take carlsen moves
     #set the moves up to be sent
     # make all unique matches
