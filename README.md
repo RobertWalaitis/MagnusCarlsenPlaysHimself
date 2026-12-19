@@ -4,5 +4,7 @@ Chess is meant to be played with 2 people. But what if you only had the records 
 Completed Games: 58  
 Incomplete Games: 9185  
 Invalid Games: 4642250  
-Total Games: 4651493  
+Total Games: 4651493
+
+       
 This means that of those 4.6 Million games there are only 58 games that had checkmates in them. Incomplete games were logged when no checkmate was reached at the end of the moves given. Invalid games where logged when any game tried to make invalid moves or caused an error to flag. Only .0012% of games completed and .2% of games ended without an error. 
