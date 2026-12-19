@@ -14,3 +14,5 @@ The results show just how difficult it is to create a complete chess game by ran
 This demonstrates that chess is much more than a collection of individually good moves. Each move depends heavily on the board position created by every move before it. A move that makes perfect sense in one game may be completely invalid in another because the pieces are in different positions.
 
 Ultimately, this project explores how much context and coordination matter in chess. Even using thousands of real games played by Magnus Carlsen, combining his moves does not necessarily produce good or even playable games. In a way, Magnus Carlsen playing himself turns out to be much harder than simply having him play both sides.
+### Want to use this yourself?
+Go ahead and download the main.py, and change the variables: toFile to the file to store the game uci ; fromFile to the PGN file you are taking the games from; acceptableNames to a list of the players names who you want to take the moves from. Then run it and wait. For my 4 million games this took around 20 minutes.
