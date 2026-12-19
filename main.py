@@ -1,5 +1,5 @@
 import chess
-import time
+import chess.pgn
 from collections import Counter
 board = chess.Board()
 def validateGame(moves):# 0 = error:1 = incomplete:2 = complete
@@ -34,24 +34,33 @@ def main():
                 game.append(blackMoveset[i])
             games.append(game)
     results = Counter()
-    invalid = 0
-    incomplete = 0
-    complete = 0
-    start = time.time()
+    completeGames = []
     for i, game in enumerate(games):
         result = validateGame(game)
         results[result] += 1
-        if result == 0:
-            invalid += 1
-        elif result == 1:
-            incomplete += 1
-        else:
-            complete += 1
-    print("Completed Games: " + str(complete))
-    print("Incomplete Games: " + str(incomplete))
-    print("Invalid Games: " + str(invalid))
-    print("Total:", sum(results.values()))
-    print("Time:", round(time.time() - start, 2), "seconds")
+        if result == 2:
+            completeGames.append(game)
+    with open("completeGames.pgn", "w", encoding="utf-8") as pgn:
+        for moves in completeGames:
+            game = chess.pgn.Game()
+            board.reset()
+            node = game
+            for uci in moves:
+                move = chess.Move.from_uci(uci)
+                node = node.add_variation(move)
+                board.push(move)
+                if board.is_game_over():
+                    break
+            game.headers["Event"] = "Magnus Vs. Magnus"
+            game.headers["Result"] = board.result()
+            game.headers["Site"] = "None"
+            game.headers["Date"] = "None"
+            game.headers["Round"] = "None"
+            game.headers["White"] = "Magnus C."
+            game.headers["Black"] = "Magnus C."
+            exporter = chess.pgn.StringExporter(headers=True,variations=False,comments=False)
+            pgn.write(game.accept(exporter))
+            pgn.write("\n\n")
 
 
 if __name__ == "__main__":

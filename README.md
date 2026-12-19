@@ -4,5 +4,4 @@ Chess is meant to be played with 2 people. But what if you only had the records 
 Completed Games: 58  
 Incomplete Games: 9185  
 Invalid Games: 4642250  
-Total: 4651493  
-Time to Calculate: 924.01 seconds
+Total Games: 4651493
